@@ -1,26 +1,25 @@
 # font
-font-family = "SF Mono"
+font-family = "JetbrainsMono NFM"
 font-style = "Semibold"
 font-size = 12
 font-feature = -calt, -liga, -dlig
 
 # theme
-theme = Gruvbox Material Dark
-background = 1d2021
+theme = Xcode Dark
 
 # cursor
-selection-invert-fg-bg = true
-cursor-invert-fg-bg = true
 cursor-style = block
 cursor-style-blink = true
+copy-on-select = clipboard
 
 # window
 title = "Terminal"
+maximize = true
 window-padding-x = 8
-window-padding-y = 8
+window-padding-y = 16
 window-vsync = true
-gtk-titlebar-hide-when-maximized = true
 
 # behavior
+command = /usr/bin/zsh -l
 confirm-close-surface = false
 quit-after-last-window-closed = true

@@ -1,0 +1,25 @@
+onboarding = false
+
+[ui]
+status_indicators = "dots"
+
+[terminal]
+default_shell = "/usr/bin/zsh"
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[theme.custom]
+accent = "#78c2b4"
+
+[ui.toast]
+delivery = "system"
+
+[keys]
+split_vertical = "prefix+double_quote"
+split_horizontal = "prefix+percent"
+detach = "prefix+d"
+workspace_picker = "prefix+q"
+navigate_workspace_up = "p"
+navigate_workspace_down = "n"

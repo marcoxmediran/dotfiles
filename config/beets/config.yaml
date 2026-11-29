@@ -3,19 +3,28 @@ library: ~/.config/beets/musiclibrary.db
 
 import:
   move: yes
+  languages: en
 paths:
-  default: $albumartist/$album ($year)/$track. $title
-  singleton: Non-Album/$artist/$title
+  default: $albumartist/$album ($year)/$track $title
+  singleton: Non-Album/%title{$artist}/$title
 
-plugins: musicbrainz discogs deezer spotify fromfilename embedart fetchart lyrics inline convert web missing
-musicbrainz:
-  data_source_mismatch_penalty: 0.3
-discogs:
-  data_source_mismatch_penalty: 0.3
-deezer:
-  data_source_mismatch_penalty: 0.3
-spotify:
-  data_source_mismatch_penalty: 0.3
+replace:
+  '[’‘]': "'"
+  '[“”]': '_'
+  '[–—‐‑]': '-'
+  '…': '...'
+  '\u00A0': ' '
+  '[∕⁄\\/]': '_'
+  '：': '_'
+  '[<>:"\?\*\|]': '_'
+  '[\x00-\x1f]': '_'
+  '^\.': '_'
+  '\.$': '_'
+  '^\s+': ''
+  '\s+$': ''
+  '^-': '_'
+
+plugins: musicbrainz discogs deezer spotify fromfilename embedart fetchart lyrics inline convert missing unimported edit
 lyrics:
   auto: yes
   translate:
@@ -28,8 +37,12 @@ lyrics:
   google_API_key: null
   google_engine_ID: 009217259823014548361:lndtuqkycfu
   print: no
-  sources: [lrclib, google, genius]
+  sources: [lrclib]
   synced: yes
+fetchart:
+  auto: yes
+  fetch_for_asis: no
 embedart:
+  auto: yes
   maxwidth: 1500
-  remove_art_file: true
+  remove_art_file: false

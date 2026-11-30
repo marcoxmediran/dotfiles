@@ -6,6 +6,10 @@ vim.opt.shiftwidth = 2
 vim.bo.softtabstop = 2
 vim.opt.swapfile = false
 vim.opt.termguicolors = true
+vim.opt.clipboard:append("unnamedplus")
+vim.opt.wrap = true
+vim.opt.linebreak = true
+vim.opt.breakindent = true
 vim.diagnostic.config({ virtual_text = false })
 
 --- PLUGINS ---

@@ -5,8 +5,9 @@ import:
   move: yes
   languages: en
 paths:
-  default: $albumartist/$album ($year)/$track $title
-  singleton: Non-Album/%title{$artist}/$title
+  default: $albumartist/$album ($year)/$track $artist - $title
+  comp: Compilations/$album ($year)/$track $artist - $title
+  singleton: Non-Album/$artist - $title
 
 replace:
   '[’‘]': "'"

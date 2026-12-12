@@ -43,6 +43,13 @@ lyrics:
 fetchart:
   auto: yes
   fetch_for_asis: no
+  sources:
+    - filesystem
+    - coverart
+    - spotify
+    - cover_art_url
+    - amazon
+    - albumart
 embedart:
   auto: yes
   maxwidth: 1500

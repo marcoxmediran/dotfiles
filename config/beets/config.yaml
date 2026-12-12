@@ -54,3 +54,15 @@ embedart:
   auto: yes
   maxwidth: 1500
   remove_art_file: false
+convert:
+  dest: /tmp/beets_convert
+  auto: false
+  format: aac
+  keep_new: true
+  delete_originals: true
+  never_convert_lossy_files: true
+  formats:
+    aac:
+      command: ffmpeg -i $source -y -vn -acodec aac -b:a 256k $dest
+      extension: m4a
+
